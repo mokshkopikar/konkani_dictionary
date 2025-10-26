@@ -225,14 +225,17 @@ app.get('/api/dictionary', async (req, res) => {
 // Search entries
 app.get('/api/dictionary/search', async (req, res) => {
   try {
-    const { q, type = 'all' } = req.query;
+    const { q, type = 'all', page = 1, limit = 10 } = req.query;
+    const offset = (page - 1) * limit;
     
     if (!q) {
       return res.status(400).json({ error: 'Search query is required' });
     }
 
     let query = '';
+    let countQuery = '';
     let params = [];
+    let countParams = [];
 
     switch (type) {
       case 'english_word':
@@ -240,8 +243,14 @@ app.get('/api/dictionary/search', async (req, res) => {
           SELECT * FROM dictionary_entries 
           WHERE word_konkani_english_alphabet ILIKE $1
           ORDER BY entry_number
+          LIMIT $2 OFFSET $3
         `;
-        params = [`%${q}%`];
+        countQuery = `
+          SELECT COUNT(*) FROM dictionary_entries 
+          WHERE word_konkani_english_alphabet ILIKE $1
+        `;
+        params = [`%${q}%`, limit, offset];
+        countParams = [`%${q}%`];
         break;
         
       case 'devanagari':
@@ -249,8 +258,14 @@ app.get('/api/dictionary/search', async (req, res) => {
           SELECT * FROM dictionary_entries 
           WHERE word_konkani_devanagari ILIKE $1
           ORDER BY entry_number
+          LIMIT $2 OFFSET $3
         `;
-        params = [`%${q}%`];
+        countQuery = `
+          SELECT COUNT(*) FROM dictionary_entries 
+          WHERE word_konkani_devanagari ILIKE $1
+        `;
+        params = [`%${q}%`, limit, offset];
+        countParams = [`%${q}%`];
         break;
         
       case 'meaning':
@@ -258,8 +273,14 @@ app.get('/api/dictionary/search', async (req, res) => {
           SELECT * FROM dictionary_entries 
           WHERE english_meaning ILIKE $1
           ORDER BY entry_number
+          LIMIT $2 OFFSET $3
         `;
-        params = [`%${q}%`];
+        countQuery = `
+          SELECT COUNT(*) FROM dictionary_entries 
+          WHERE english_meaning ILIKE $1
+        `;
+        params = [`%${q}%`, limit, offset];
+        countParams = [`%${q}%`];
         break;
         
       case 'context':
@@ -267,8 +288,14 @@ app.get('/api/dictionary/search', async (req, res) => {
           SELECT * FROM dictionary_entries 
           WHERE context_usage_sentence ILIKE $1
           ORDER BY entry_number
+          LIMIT $2 OFFSET $3
         `;
-        params = [`%${q}%`];
+        countQuery = `
+          SELECT COUNT(*) FROM dictionary_entries 
+          WHERE context_usage_sentence ILIKE $1
+        `;
+        params = [`%${q}%`, limit, offset];
+        countParams = [`%${q}%`];
         break;
         
       case 'fulltext':
@@ -276,8 +303,14 @@ app.get('/api/dictionary/search', async (req, res) => {
           SELECT * FROM dictionary_entries 
           WHERE search_vector @@ to_tsquery('english', $1)
           ORDER BY entry_number
+          LIMIT $2 OFFSET $3
         `;
-        params = [q.replace(/\s+/g, ' & ')];
+        countQuery = `
+          SELECT COUNT(*) FROM dictionary_entries 
+          WHERE search_vector @@ to_tsquery('english', $1)
+        `;
+        params = [q.replace(/\s+/g, ' & '), limit, offset];
+        countParams = [q.replace(/\s+/g, ' & ')];
         break;
         
       default: // 'all'
@@ -288,17 +321,34 @@ app.get('/api/dictionary/search', async (req, res) => {
              OR english_meaning ILIKE $1
              OR context_usage_sentence ILIKE $1
           ORDER BY entry_number
+          LIMIT $2 OFFSET $3
         `;
-        params = [`%${q}%`];
+        countQuery = `
+          SELECT COUNT(*) FROM dictionary_entries 
+          WHERE word_konkani_english_alphabet ILIKE $1 
+             OR word_konkani_devanagari ILIKE $1
+             OR english_meaning ILIKE $1
+             OR context_usage_sentence ILIKE $1
+        `;
+        params = [`%${q}%`, limit, offset];
+        countParams = [`%${q}%`];
     }
 
     const result = await pool.query(query, params);
+    const countResult = await pool.query(countQuery, countParams);
+    const total = parseInt(countResult.rows[0].count);
 
     res.json({
       query: q,
       type,
       results: result.rows,
-      count: result.rows.length
+      count: total,
+      pagination: {
+        page: parseInt(page),
+        limit: parseInt(limit),
+        total,
+        totalPages: Math.ceil(total / limit)
+      }
     });
   } catch (error) {
     console.error('Error searching entries:', error);
