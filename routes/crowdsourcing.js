@@ -110,6 +110,9 @@ router.post('/suggestions', async (req, res) => {
             }
         }
 
+        // Store contributor notes
+        const notesToStore = contributorNotes;
+
         // Database WRITE: Insert suggestion into dictionary_suggestions table
         const suggestion = await req.pool.query(`
             INSERT INTO dictionary_suggestions (
@@ -126,23 +129,52 @@ router.post('/suggestions', async (req, res) => {
                 suggested_context_usage_sentence,
                 contributor_notes
             ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-            RETURNING *
-        `, [
-            originalEntryId || null,
-            contributor.id,
-            suggestionType,
-            originalData.original_word_konkani_devanagari || null,
-            originalData.original_word_konkani_english_alphabet || null,
-            originalData.original_english_meaning || null,
-            originalData.original_context_usage_sentence || null,
-            suggestedDevanagari || null,
-            suggestedEnglishAlphabet || null,
-            suggestedMeaning || null,
-            suggestedContext || null,
-            contributorNotes || null
-        ]);
+    RETURNING *
+`, [
+    originalEntryId || null,
+    contributor.id,
+    suggestionType,
+    originalData.original_word_konkani_devanagari || null,
+    originalData.original_word_konkani_english_alphabet || null,
+    originalData.original_english_meaning || null,
+    originalData.original_context_usage_sentence || null,
+    suggestedDevanagari || null,
+    suggestedEnglishAlphabet || null,
+    suggestedMeaning || null,
+    suggestedContext || null,
+    notesToStore || null
+]);
 
-        res.json({
+        // FIX: If this is a correction and original data is missing, populate it now
+        if (suggestionType === 'correction' && originalEntryId && 
+            (!suggestion.rows[0].original_word_konkani_devanagari)) {
+            console.log('DEBUG: Original data missing, populating now...');
+            
+            const originalEntry = await req.pool.query(
+                'SELECT * FROM dictionary_entries WHERE id = $1',
+                [originalEntryId]
+            );
+            
+            if (originalEntry.rows.length > 0) {
+                const original = originalEntry.rows[0];
+                await req.pool.query(`
+                    UPDATE dictionary_suggestions
+                    SET
+                        original_word_konkani_devanagari = $1,
+                        original_word_konkani_english_alphabet = $2,
+                        original_english_meaning = $3,
+                        original_context_usage_sentence = $4
+                    WHERE id = $5
+                `, [
+                    original.word_konkani_devanagari,
+                    original.word_konkani_english_alphabet,
+                    original.english_meaning,
+                    original.context_usage_sentence,
+                    suggestion.rows[0].id
+                ]);
+                console.log('DEBUG: Original data populated successfully');
+            }
+        }        res.json({
             message: 'Suggestion submitted successfully',
             suggestionId: suggestion.rows[0].id
         });
@@ -393,7 +425,8 @@ router.post('/admin/suggestions/:id/review', verifyExpert, async (req, res) => {
 
             // If approved, apply changes to dictionary
                 if (decision === 'approved') {
-                if (suggestion.suggestion_type === 'addition') {
+                if (suggestion.suggestion_type === 'addition' || 
+                    (suggestion.suggestion_type === 'correction' && !suggestion.original_entry_id)) {
                     // Database WRITE: Add new entry to dictionary_entries
                         const newEntry = await client.query(`
                         INSERT INTO dictionary_entries (

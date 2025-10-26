@@ -281,10 +281,25 @@
                 <div id="currentEntry" class="current-entry"></div>
             </div>
             
+            <!-- Suggestion type selection -->
+            <div class="form-section">
+                <h3>🎯 What type of suggestion is this?</h3>
+                <div class="suggestion-type">
+                    <label>
+                        <input type="radio" name="suggestionType" value="correction" checked>
+                        <span>✏️ Correct existing entry</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="suggestionType" value="addition">
+                        <span>➕ Add new word</span>
+                    </label>
+                </div>
+            </div>
+            
             <!-- Suggested changes -->
             <div class="form-section">
-                <h3>✏️ Edit Entry Details</h3>
-                <p style="color: #6c757d; margin-bottom: 20px;">Current values are pre-filled below. Edit any field you want to improve or leave blank to remove. Fields showing "Please add if you know" are currently empty.</p>
+                <h3 id="editSectionTitle">✏️ Edit Entry Details</h3>
+                <p id="editSectionDescription" style="color: #6c757d; margin-bottom: 20px;">Current values are pre-filled below. Edit any field you want to improve or leave blank to remove. Fields showing "Please add if you know" are currently empty.</p>
                 
                 <div class="form-row">
                     <div class="form-group">
@@ -362,12 +377,28 @@
             const entryId = urlParams.get('entryId') || localStorage.getItem('selectedEntryId');
             const entryNumber = localStorage.getItem('selectedEntryNumber');
             const storedEntryData = localStorage.getItem('selectedEntryData');
+            const mode = urlParams.get('mode'); // Check if we're in addition-only mode
             
             console.log('DOMContentLoaded - entryId:', entryId);
             console.log('DOMContentLoaded - entryNumber:', entryNumber);
             console.log('DOMContentLoaded - storedEntryData:', storedEntryData ? 'Available' : 'None');
+            console.log('DOMContentLoaded - mode:', mode);
             
-            if (entryId) {
+            // Handle addition-only mode
+            if (mode === 'addition') {
+                // Hide all unnecessary sections for addition mode
+                const formSections = document.querySelectorAll('.form-section');
+                formSections[0].style.display = 'none'; // Search section
+                formSections[2].style.display = 'none'; // Suggestion type section (corrected index)
+                // Hide current entry section
+                document.getElementById('currentEntrySection').style.display = 'none';
+                // Change the title
+                document.getElementById('editSectionTitle').textContent = '➕ Add New Word Details';
+                document.getElementById('editSectionDescription').textContent = 'Please provide details for the new word you want to add to the dictionary.';
+                // Set the form to addition mode
+                selectedEntry = null;
+                // Skip the rest of the logic for addition mode
+            } else if (entryId) {
                 if (storedEntryData) {
                     // Use stored data first for faster loading
                     try {
@@ -400,8 +431,35 @@
             } else {
                 console.log('No entryId found - showing search form');
             }
+            
+            // Add listeners for suggestion type changes (only if not in addition-only mode)
+            if (mode !== 'addition') {
+                document.querySelectorAll('input[name="suggestionType"]').forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        const isAddition = this.value === 'addition';
+                        const editSection = document.getElementById('editSectionTitle');
+                        const editDescription = document.getElementById('editSectionDescription');
+                        const searchSection = document.querySelector('.form-section');
+                        const currentEntrySection = document.getElementById('currentEntrySection');
+                        
+                        if (isAddition) {
+                            // For additions: hide search, show form fields
+                            searchSection.style.display = 'none';
+                            currentEntrySection.style.display = 'none';
+                            editSection.textContent = '➕ Add New Entry Details';
+                            editDescription.textContent = 'Please provide details for the new word you want to add to the dictionary.';
+                        } else {
+                            // For corrections: show search, hide deletion reason
+                            searchSection.style.display = 'block';
+                            currentEntrySection.style.display = 'block';
+                            editSection.textContent = '✏️ Edit Entry Details';
+                            editDescription.textContent = 'Current values are pre-filled below. Edit any field you want to improve or leave blank to remove. Fields showing "Please add if you know" are currently empty.';
+                        }
+                    });
+                });
+            }
         });
-
+        
         // Function to load entry data (used by both stored data and API fetch)
         function loadEntryData(entry) {
             console.log('loadEntryData called with:', entry);
@@ -523,8 +581,19 @@
         window.submitSuggestion = async function() {
             console.log('submitSuggestion called');
             
-            // Always treat as correction since we're editing existing entries
-            const suggestionType = 'correction';
+            // Check if we're in addition-only mode
+            const urlParams = new URLSearchParams(window.location.search);
+            const mode = urlParams.get('mode');
+            
+            // Get selected suggestion type from radio buttons
+            const suggestionTypeRadio = document.querySelector('input[name="suggestionType"]:checked');
+            let suggestionType = suggestionTypeRadio ? suggestionTypeRadio.value : (selectedEntry ? 'correction' : 'addition');
+            
+            // Override suggestionType for addition mode
+            if (mode === 'addition') {
+                suggestionType = 'addition';
+            }
+            
             const contributorName = document.getElementById('contributorName').value.trim();
             const contributorEmail = document.getElementById('contributorEmail').value.trim();
             
@@ -537,11 +606,19 @@
                 return;
             }
             
-            if (!document.getElementById('suggestedDevanagari').value.trim() && 
-                !document.getElementById('suggestedMeaning').value.trim()) {
-                console.log('Validation failed: no content provided');
-                showNotification('Please provide at least a Konkani word or English meaning', 'error');
-                return;
+            if (suggestionType === 'correction') {
+                // For corrections, we need an existing entry
+                if (!selectedEntry) {
+                    showNotification('Please search and select an existing entry to correct', 'error');
+                    return;
+                }
+            } else if (suggestionType === 'addition') {
+                // For additions, no existing entry needed, but we need basic word info
+                if (!document.getElementById('suggestedDevanagari').value.trim() && 
+                    !document.getElementById('suggestedMeaning').value.trim()) {
+                    showNotification('For new word additions, please provide at least a Konkani word or English meaning', 'error');
+                    return;
+                }
             }
             
             const suggestionData = {
@@ -586,8 +663,9 @@
                         submittedWord = 'Entry';
                     }
                     
+                    const actionType = suggestionType === 'addition' ? 'addition' : 'correction';
                     showNotification(
-                        `✅ SUCCESS! Your suggestion for "${submittedWord}" has been submitted successfully (ID: ${responseData.suggestionId.slice(0, 8)}...). Our expert committee will review it and notify you via email. Thank you for contributing to the Konkani Dictionary!`, 
+                        `✅ SUCCESS! Your ${actionType} suggestion for "${submittedWord}" has been submitted successfully (ID: ${responseData.suggestionId.slice(0, 8)}...). Our expert committee will review it and notify you via email. Thank you for contributing to the Konkani Dictionary!`, 
                         'success'
                     );
                     

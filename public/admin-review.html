@@ -191,6 +191,11 @@
             color: #155724;
         }
         
+        .suggestion-type.addition {
+            background: #d4edda;
+            color: #155724;
+        }
+        
         .suggestion-meta {
             font-size: 14px;
             color: #666;
@@ -685,7 +690,7 @@
                 <div class="suggestion-item">
                     <div class="suggestion-header">
                         <div class="suggestion-info">
-                            <span class="suggestion-type ${suggestion.suggestion_type}">${suggestion.suggestion_type}</span>
+                            <span class="suggestion-type ${suggestion.suggestion_type}">${suggestion.suggestion_type.toUpperCase()}</span>
                             <div class="suggestion-meta">
                                 By ${suggestion.contributor_name} (${suggestion.contributor_email}) • 
                                 ${new Date(suggestion.created_at).toLocaleDateString()}
@@ -712,10 +717,14 @@
                         <summary style="cursor: pointer; font-weight: bold; color: #856404;">🔍 Debug: Raw Suggestion Data</summary>
                         <pre style="margin-top: 10px; background: white; padding: 10px; border-radius: 4px; overflow: auto; max-height: 200px;">${JSON.stringify({
                             id: suggestion.id,
-                            suggested_context_usage_sentence: suggestion.suggested_context_usage_sentence,
-                            contributor_notes: suggestion.contributor_notes,
+                            suggestion_type: suggestion.suggestion_type,
+                            original_word_konkani_devanagari: suggestion.original_word_konkani_devanagari,
+                            original_word_konkani_english_alphabet: suggestion.original_word_konkani_english_alphabet,
+                            original_english_meaning: suggestion.original_english_meaning,
                             original_context_usage_sentence: suggestion.original_context_usage_sentence,
-                            suggestion_type: suggestion.suggestion_type
+                            suggested_word_konkani_devanagari: suggestion.suggested_word_konkani_devanagari,
+                            contributor_notes: suggestion.contributor_notes,
+                            original_entry_id: suggestion.original_entry_id
                         }, null, 2)}</pre>
                     </details>
                 </div>

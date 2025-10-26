@@ -399,7 +399,7 @@
             <h3 style="color: #495057; margin-bottom: 15px;">🤝 Help Improve the Dictionary</h3>
             <p style="color: #6c757d; margin-bottom: 20px;">Join our community in making the Konkani Dictionary more accurate and complete</p>
             <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                <a href="/suggest-corrections.html" style="
+                <a href="/suggest-corrections.html?mode=addition" style="
                     display: inline-block;
                     padding: 12px 25px;
                     background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
@@ -411,7 +411,7 @@
                     box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
                 " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(40, 167, 69, 0.4)'"
                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(40, 167, 69, 0.3)'">
-                    📝 Suggest Corrections
+                    ➕ Suggest Additions
                 </a>
                 <a href="/admin-review.html" style="
                     display: inline-block;
@@ -429,7 +429,7 @@
                 </a>
             </div>
             <p style="color: #6c757d; margin-top: 15px; font-size: 14px;">
-                <strong>📝 Suggest Corrections:</strong> Found an error or want to add a new word? Submit your suggestions!<br>
+                <strong>📝 Suggest Correction or Add New Word:</strong> Found an error in an existing entry or want to add a completely new word? Submit your suggestions!<br>
                 <strong>🔒 Expert Review:</strong> For authorized reviewers to approve community suggestions
             </p>
         </div>
@@ -564,7 +564,7 @@
                     <div class="entry-header">
                         <div class="entry-number">Entry #${entry.entry_number}</div>
                         <button class="suggest-btn" onclick="suggestChanges('${entry.id}', ${entry.entry_number})">
-                            ✏️ Suggest Changes/Additions
+                            ✏️ Suggest Changes
                         </button>
                     </div>
                     
