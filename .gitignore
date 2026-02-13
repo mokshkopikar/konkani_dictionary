@@ -21,6 +21,7 @@ temp/
 
 # Error logs from imports (can be regenerated)
 import-errors.json
+upload-errors.json
 
 # OS generated files
 .DS_Store
