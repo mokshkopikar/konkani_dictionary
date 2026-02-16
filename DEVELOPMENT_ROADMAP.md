@@ -209,7 +209,7 @@ JWT_SECRET=your_secret (existing)
 ### **Quick Recovery Commands**
 ```bash
 # Get latest code
-git clone https://github.com/milind-kopikar/konkani-dictionary.git
+git clone https://github.com/moksh-kopikar/konkani-dictionary.git
 cd konkani-dictionary
 
 # Install dependencies

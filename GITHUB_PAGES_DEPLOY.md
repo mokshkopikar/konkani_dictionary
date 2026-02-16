@@ -4,7 +4,7 @@
 
 ### Architecture
 ```
-milind-kopikar.github.io (Frontend)
+moksh-kopikar.github.io (Frontend)
     ↓ API calls
 Railway (Backend + Database)
     ↓ Data
@@ -39,8 +39,8 @@ PostgreSQL (4,381 entries)
 In Railway dashboard, go to your service → Variables:
 ```
 NODE_ENV=production
-FRONTEND_URL=https://milind-kopikar.github.io
-ALLOWED_ORIGINS=https://milind-kopikar.github.io
+FRONTEND_URL=https://moksh-kopikar.github.io
+ALLOWED_ORIGINS=https://moksh-kopikar.github.io
 ```
 
 #### 5. Deploy Database
@@ -61,7 +61,7 @@ railway run npm run migrate:railway
 
 #### 1. Create Repository Structure
 ```
-milind-kopikar.github.io/
+moksh-kopikar.github.io/
 ├── index.html (your homepage)
 ├── konkani-dictionary/
 │   └── index.html (dictionary app)
@@ -76,7 +76,7 @@ Add this card to your main `index.html`:
 
 #### 3. Create Dictionary Page
 ```bash
-# In your milind-kopikar.github.io repository:
+# In your moksh-kopikar.github.io repository:
 mkdir konkani-dictionary
 cp github-pages/index.html konkani-dictionary/index.html
 ```
@@ -109,9 +109,9 @@ curl "https://your-railway-url.railway.app/api/dictionary/search?q=house"
 ```
 
 #### Test GitHub Pages
-1. Visit: `https://milind-kopikar.github.io`
+1. Visit: `https://moksh-kopikar.github.io`
 2. Click on Konkani Dictionary card
-3. Should open: `https://milind-kopikar.github.io/konkani-dictionary/`
+3. Should open: `https://moksh-kopikar.github.io/konkani-dictionary/`
 4. Test search functionality
 
 ## 🔧 Configuration Files Needed
@@ -120,7 +120,7 @@ curl "https://your-railway-url.railway.app/api/dictionary/search?q=house"
 ```javascript
 const corsOptions = {
   origin: [
-    'https://milind-kopikar.github.io',
+    'https://moksh-kopikar.github.io',
     'https://your-railway-url.railway.app'
   ]
 };

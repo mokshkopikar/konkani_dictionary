@@ -15,14 +15,14 @@ GitHub Pages     ←→   Railway             Railway PostgreSQL
 ## Repository Structure
 
 ### 1. Main Repositories
-- **Frontend**: `milind-kopikar/milind-kopikar.github.io` (GitHub Pages)
-- **Backend**: `milind-kopikar/konkani-dictionary` (Railway deployment)
-- **Portfolio**: React app at `milind-kopikar/milind-kopikar.github.io` includes Konkani Dictionary card
+- **Frontend**: `moksh-kopikar/moksh-kopikar.github.io` (GitHub Pages)
+- **Backend**: `moksh-kopikar/konkani-dictionary` (Railway deployment)
+- **Portfolio**: React app at `moksh-kopikar/moksh-kopikar.github.io` includes Konkani Dictionary card
 
 ### 2. Local Development Structure
 ```
 Code/
-├── milind_site/                    # Main portfolio (milind-kopikar.github.io repo)
+├── moksh_site/                    # Main portfolio (moksh-kopikar.github.io repo)
 │   ├── konkani-dictionary/        # ROOT-LEVEL dictionary (GitHub Pages serves this)
 │   │   └── index.html             # ⚠️ CURRENT ISSUE: This file needs to be updated
 │   └── public/
@@ -59,7 +59,7 @@ Code/
    - Status: ✅ Working (serves frontend + API)
 
 ### ❌ Current Issue: GitHub Pages Frontend
-- **URL**: `https://milind-kopikar.github.io/konkani-dictionary/`
+- **URL**: `https://moksh-kopikar.github.io/konkani-dictionary/`
 - **Issue**: Search returns "N/A" instead of actual Konkani words
 - **Root Cause**: GitHub Pages serves from `konkani-dictionary/index.html` (root level) but we've been updating `public/konkani-dictionary/index.html`
 
@@ -131,7 +131,7 @@ CREATE TABLE dictionary_entries (
 - ❌ Debug console messages not appearing
 
 **Root Cause Identified**:
-GitHub Pages serves from `milind_site/konkani-dictionary/index.html` but we've been updating `milind_site/public/konkani-dictionary/index.html`. The wrong file is being served.
+GitHub Pages serves from `moksh_site/konkani-dictionary/index.html` but we've been updating `moksh_site/public/konkani-dictionary/index.html`. The wrong file is being served.
 
 ### Debugging Added
 The following debug features have been added to track the issue:
@@ -188,9 +188,9 @@ Invoke-WebRequest -Uri "https://konkani-dictionary-production.up.railway.app/api
 ## Key Files to Update
 
 ### To Fix GitHub Pages Issue
-**Primary Target**: `milind_site/konkani-dictionary/index.html` (ROOT LEVEL)
+**Primary Target**: `moksh_site/konkani-dictionary/index.html` (ROOT LEVEL)
 - This is the file GitHub Pages actually serves
-- Must copy contents from `milind_site/public/konkani-dictionary/index.html`
+- Must copy contents from `moksh_site/public/konkani-dictionary/index.html`
 - Ensure API_BASE points to Railway: `https://konkani-dictionary-production.up.railway.app/api`
 
 ### File Synchronization Needed
@@ -207,7 +207,7 @@ Invoke-WebRequest -Uri "https://konkani-dictionary-production.up.railway.app/api
 4. **Verify debug messages**: Look for "🚀 JavaScript loaded - DEBUG VERSION v3.0" in console
 
 ### Debug Verification Steps
-1. Open `https://milind-kopikar.github.io/konkani-dictionary/`
+1. Open `https://moksh-kopikar.github.io/konkani-dictionary/`
 2. Check browser console (F12 → Console) for debug messages
 3. Search for "water" and monitor console output
 4. Verify API calls in Network tab (should show Railway URLs)
@@ -224,14 +224,14 @@ Invoke-WebRequest -Uri "https://konkani-dictionary-production.up.railway.app/api
 ## Related URLs
 
 ### Live URLs
-- **GitHub Pages Frontend**: https://milind-kopikar.github.io/konkani-dictionary/
+- **GitHub Pages Frontend**: https://moksh-kopikar.github.io/konkani-dictionary/
 - **Railway Full-Stack**: https://konkani-dictionary-production.up.railway.app/
 - **Railway API**: https://konkani-dictionary-production.up.railway.app/api/
-- **Main Portfolio**: https://milind-kopikar.github.io/
+- **Main Portfolio**: https://moksh-kopikar.github.io/
 
 ### Repository URLs  
-- **Main Portfolio**: https://github.com/milind-kopikar/milind-kopikar.github.io
-- **Dictionary Backend**: https://github.com/milind-kopikar/konkani-dictionary
+- **Main Portfolio**: https://github.com/moksh-kopikar/moksh-kopikar.github.io
+- **Dictionary Backend**: https://github.com/moksh-kopikar/konkani-dictionary
 
 ## Performance Stats
 - **Total Entries**: 4,381 Konkani dictionary entries

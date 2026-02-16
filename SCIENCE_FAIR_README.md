@@ -202,9 +202,9 @@ This research demonstrates that **AI and community-driven approaches can success
 ---
 
 **Project Links:**
-- **Live Dictionary:** https://milind-kopikar.github.io/konkani-dictionary/
+- **Live Dictionary:** https://moksh-kopikar.github.io/konkani-dictionary/
 - **API Documentation:** https://konkani-dictionary-production.up.railway.app/api/
-- **Source Code:** https://github.com/milind-kopikar/konkani-dictionary
+- **Source Code:** https://github.com/moksh-kopikar/konkani-dictionary
 
-**Contact:** Milind Kopikar - milind.kopikar@email.com</content>
+**Contact:** Moksh Kopikar - moksh.kopikar@email.com</content>
 <parameter name="filePath">c:\Users\Milind Kopikare\Code\amchi_konkani\konkani_dictionary\SCIENCE_FAIR_README.md

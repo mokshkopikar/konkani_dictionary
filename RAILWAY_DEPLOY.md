@@ -13,7 +13,7 @@ git add .
 git commit -m "Initial commit - Konkani Dictionary with 4,381 entries"
 
 # Push to GitHub
-git remote add origin https://github.com/milind-kopikar/konkani-dictionary.git
+git remote add origin https://github.com/moksh-kopikar/konkani-dictionary.git
 git push -u origin main
 ```
 
@@ -38,8 +38,8 @@ git push -u origin main
 In Railway dashboard, add these variables:
 ```
 NODE_ENV=production
-FRONTEND_URL=https://milind-kopikar.github.io
-ALLOWED_ORIGINS=https://milind-kopikar.github.io,https://your-railway-domain.railway.app
+FRONTEND_URL=https://moksh-kopikar.github.io
+ALLOWED_ORIGINS=https://moksh-kopikar.github.io,https://your-railway-domain.railway.app
 ```
 
 ### 6. Deploy Database

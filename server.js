@@ -112,7 +112,7 @@ console.log('  Connection timeout:', dbConfig.connectionTimeoutMillis + 'ms');
 const corsOptions = {
   origin: [
     'http://localhost:3002',
-    'https://milind-kopikar.github.io',
+    'https://moksh-kopikar.github.io',
     'https://your-custom-domain.com', // Replace with actual domain
     process.env.FRONTEND_URL
   ].filter(Boolean),

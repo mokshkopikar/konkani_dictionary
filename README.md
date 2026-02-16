@@ -150,8 +150,8 @@ CREATE TABLE dictionary_change_log (
 ## 🚀 Live Deployment
 
 - **Production API:** https://konkani-dictionary-production.up.railway.app
-- **Web Interface:** https://milind-kopikar.github.io/konkani-dictionary/
-- **Admin Panel:** https://milind-kopikar.github.io/konkani-dictionary/admin-review.html
+- **Web Interface:** https://moksh-kopikar.github.io/konkani-dictionary/
+- **Admin Panel:** https://moksh-kopikar.github.io/konkani-dictionary/admin-review.html
 
 ## 📱 API Documentation
 
@@ -221,7 +221,7 @@ curl -H "Authorization: Bearer YOUR_JWT_TOKEN" \
 ### Quick Start
 ```bash
 # Clone and setup
-git clone https://github.com/milind-kopikar/konkani-dictionary.git
+git clone https://github.com/moksh-kopikar/konkani-dictionary.git
 cd konkani-dictionary
 npm install
 
@@ -286,7 +286,7 @@ gcloud run deploy konkani-dictionary \
 az container create \
   --resource-group myResourceGroup \
   --name konkani-dictionary \
-  --image milindkopikar/konkani-dictionary:latest \
+  --image mokshkopikar/konkani-dictionary:latest \
   --dns-name-label konkani-dictionary \
   --ports 3002 \
   --environment-variables DATABASE_URL=$DATABASE_URL
@@ -399,9 +399,9 @@ MIT License - Free for language preservation and educational projects.
 
 ## 📞 Contact
 
-**Milind Kopikar**
-- GitHub: [@milind-kopikar](https://github.com/milind-kopikar)
-- Project: [Konkani Dictionary](https://github.com/milind-kopikar/konkani-dictionary)
+**Moksh Kopikar**
+- GitHub: [@moksh-kopikar](https://github.com/moksh-kopikar)
+- Project: [Konkani Dictionary](https://github.com/moksh-kopikar/konkani-dictionary)
 
 ---
 

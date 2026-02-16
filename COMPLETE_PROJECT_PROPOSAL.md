@@ -59,7 +59,7 @@ Frontend (GitHub Pages) ←→ API Backend (Railway) ←→ PostgreSQL Database
 - Mobile-responsive design
 
 **Access**: 
-- Public Dictionary: `https://milind-kopikar.github.io/konkani-dictionary/`
+- Public Dictionary: `https://moksh-kopikar.github.io/konkani-dictionary/`
 - API Documentation: `https://konkani-dictionary-production.up.railway.app/api/`
 
 ### Phase 2: Automatic Speech Recognition (ASR) Development

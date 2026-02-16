@@ -27,11 +27,11 @@
     "gcp",
     "translation"
   ],
-  "author": "Milind Kopikar",
+  "author": "Moksh Kopikar",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/milind-kopikar/konkani-dictionary"
+    "url": "https://github.com/moksh-kopikar/konkani-dictionary"
   },
   "engines": {
     "node": ">=18.0.0"

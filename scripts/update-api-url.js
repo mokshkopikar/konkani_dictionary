@@ -44,7 +44,7 @@ function updateApiUrl(newApiUrl) {
     console.log('📁 File updated: github-pages/index.html');
     console.log('');
     console.log('Next steps:');
-    console.log('1. Copy github-pages/index.html to your milind-kopikar.github.io/konkani-dictionary/ folder');
+    console.log('1. Copy github-pages/index.html to your moksh-kopikar.github.io/konkani-dictionary/ folder');
     console.log('2. Copy github-pages/homepage-card.html content to your homepage');
     console.log('3. Commit and push to GitHub Pages');
     

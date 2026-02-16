@@ -26,7 +26,7 @@
 **Timeline:** 2-3 days
 **Tasks:**
 1. Deploy to Railway/Render with PostgreSQL
-2. Update milind-kopikar.github.io to include dictionary
+2. Update moksh-kopikar.github.io to include dictionary
 3. Set up environment variables and production config
 4. Implement basic analytics
 
